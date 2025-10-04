@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblical Timeline: From Creation to Eternity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(to bottom right, #0f172a, #312e81, #0f172a);
+            min-height: 100vh;
+            color: white;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+        }
+
+        .timeline-container {
+            overflow-x: auto;
+            overflow-y: visible;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            width: 4400px;
+            min-height: 600px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #3b82f6, #a855f7, #f97316, #facc15);
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            top: 400px;
+        }
+
+        .era-label {
+            position: absolute;
+            font-weight: bold;
+            font-size: 0.875rem;
+            top: 385px;
+        }
+
+        .era-ancient { left: 20px; color: #93c5fd; }
+        .era-prophets { left: 900px; color: #c4b5fd; }
+        .era-christ { left: 1300px; color: #a5b4fc; }
+        .era-church { left: 1700px; color: #c4b5fd; }
+        .era-present { left: 2500px; color: #fdba74; }
+        .era-tribulation { left: 2900px; color: #fca5a5; }
+        .era-millennium { left: 3500px; color: #86efac; }
+        .era-eternity { left: 4100px; color: #67e8f9; }
+
+        .event {
+            position: absolute;
+            top: 50px;
+        }
+
+        .info-box {
+            width: 320px;
+            background: #1e293b;
+            border: 2px solid #60a5fa;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+
+        .description {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+        }
+
+        .scripture-box {
+            background: rgba(113, 63, 18, 0.3);
+            border-left: 4px solid #facc15;
+            border-radius: 0 0.5rem 0.5rem 0;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .book-icon {
+            color: #facc15;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .scripture-text {
+            color: #fef3c7;
+            font-size: 0.75rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .correlation-box {
+            background: rgba(88, 28, 135, 0.3);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+
+        .correlation-label {
+            color: #d8b4fe;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .correlation-text {
+            color: #cbd5e1;
+            font-size: 0.75rem;
+        }
+
+        .connecting-line {
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 60px;
+            background: #60a5fa;
+            top: 100%;
+            transform: translateX(-50%);
+        }
+
+        .marker {
+            position: absolute;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            background: #3b82f6;
+            border: 4px solid #1e293b;
+            border-radius: 50%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            top: calc(100% + 54px);
+            transform: translateX(-50%);
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Biblical Timeline: From Creation to Eternity</h1>
+        <p>Scroll right to explore history and prophecy →</p>
+    </div>
+
+    <div class="timeline-container">
+        <div class="timeline-wrapper">
+            <!-- Timeline Line -->
+            <div class="timeline-line"></div>
+
+            <!-- Era Labels -->
+            <div class="era-label era-ancient">ANCIENT</div>
+            <div class="era-label era-prophets">PROPHETS</div>
+            <div class="era-label era-christ">CHRIST</div>
+            <div class="era-label era-church">CHURCH AGE</div>
+            <div class="era-label era-present">PRESENT</div>
+            <div class="era-label era-tribulation">TRIBULATION</div>
+            <div class="era-label era-millennium">MILLENNIUM</div>
+            <div class="era-label era-eternity">ETERNITY</div>
+
+            <!-- Event 1 -->
+            <div class="event" style="left: 100px;">
+                <div class="info-box">
+                    <span class="year-badge">Beginning</span>
+                    <h3 class="event-title">Creation & Fall</h3>
+                    <p class="description">God creates a perfect world. Humanity falls into sin through deception. Evil enters the world, beginning the cosmic battle between good and evil that defines human history.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Genesis 3:15 - 'I will put enmity between you and the woman, and between your offspring and hers; he will crush your head, and you will strike his heel.'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Foundation of spiritual warfare</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event" style="left: 500px;">
+                <div class="info-box">
+                    <span class="year-badge">2000 BC</span>
+                    <h3 class="event-title">Babylon & Egypt</h3>
+                    <p class="description">First great empires emerge as centers of idolatry and oppression. Babylon becomes the biblical symbol for corrupt world systems opposing God throughout Scripture.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Genesis 11:4 - Tower of Babel: 'Come, let us build ourselves a city... and make a name for ourselves'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Pattern of worldly kingdoms opposing God</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="event" style="left: 900px;">
+                <div class="info-box">
+                    <span class="year-badge">600 BC</span>
+                    <h3 class="event-title">Daniel's Prophecies</h3>
+                    <p class="description">Daniel receives visions of successive empires (Babylon, Persia, Greece, Rome) and a final evil kingdom before God's eternal reign. Sets template for end-times prophecy.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Daniel 7:23 - 'A fourth kingdom will be different from all the others; it will devour the whole earth'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Blueprint for understanding last days kingdoms</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="event" style="left: 1300px;">
+                <div class="info-box">
+                    <span class="year-badge">33 AD</span>
+                    <h3 class="event-title">Christ's Victory</h3>
+                    <p class="description">Jesus defeats sin and death through crucifixion and resurrection. The decisive battle is won, but spiritual warfare continues until His return.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Colossians 2:15 - 'Having disarmed the powers and authorities, he made a public spectacle of them, triumphing over them'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Central pivot - evil defeated but still active</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="event" style="left: 1700px;">
+                <div class="info-box">
+                    <span class="year-badge">100-1900 AD</span>
+                    <h3 class="event-title">Church Age Cycles</h3>
+                    <p class="description">Two millennia of spiritual warfare: persecution, revival, apostasy, and renewal. Various empires rise as believers identify antichrist systems throughout history.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Revelation 2:10 - 'Be faithful unto death, and I will give you the crown of life'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Ongoing cycles of good vs evil until the end</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 6 -->
+            <div class="event" style="left: 2100px;">
+                <div class="info-box">
+                    <span class="year-badge">1900-2000</span>
+                    <h3 class="event-title">Modern Era</h3>
+                    <p class="description">World Wars, technology revolution, global interconnection. Israel reestablished (1948) fulfilling prophecy. Banking, media, and governments become globally linked.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Matthew 24:32 - Fig tree parable: 'When its branch becomes tender and puts forth leaves, you know summer is near'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Stage set for prophesied one-world system</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 7 -->
+            <div class="event" style="left: 2500px;">
+                <div class="info-box">
+                    <span class="year-badge">2000-2025</span>
+                    <h3 class="event-title">Digital Age & Signs</h3>
+                    <p class="description">Internet, surveillance tech, digital currency, AI emerge. Many see increase in deception, moral decline, natural disasters, and global instability as prophetic signs.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">2 Timothy 3:1-2 - 'In the last days there will come times of difficulty. People will be lovers of self, lovers of money...'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Technology enables mark of beast system</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 8 -->
+            <div class="event" style="left: 2900px;">
+                <div class="info-box">
+                    <span class="year-badge">Near Future</span>
+                    <h3 class="event-title">The Tribulation</h3>
+                    <p class="description">Seven-year period of unprecedented suffering. Antichrist rises, demands worship, controls all commerce through mark system. Global deception peaks before Christ returns.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Revelation 13:16-17 - 'It causes all... to be marked... so that no one can buy or sell unless he has the mark'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Final testing; evil at maximum power</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 9 -->
+            <div class="event" style="left: 3300px;">
+                <div class="info-box">
+                    <span class="year-badge">Second Coming</span>
+                    <h3 class="event-title">Christ's Return</h3>
+                    <p class="description">Jesus returns as conquering King. Battle of Armageddon destroys antichrist armies. Satan bound for 1,000 years. Believers resurrected to reign with Christ.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Revelation 19:11 - 'I saw heaven opened, and behold, a white horse! The one sitting on it is called Faithful and True'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Evil defeated at climax of history</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 10 -->
+            <div class="event" style="left: 3700px;">
+                <div class="info-box">
+                    <span class="year-badge">1,000 Years</span>
+                    <h3 class="event-title">Millennial Kingdom</h3>
+                    <p class="description">Christ rules earth from Jerusalem. Peace, prosperity, and righteousness reign. Nature restored, no war. Satan released briefly at end for final rebellion and defeat.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Isaiah 11:6 - 'The wolf shall dwell with the lamb... and a little child shall lead them'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">Heaven on earth realized; preview of eternity</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+
+            <!-- Event 11 -->
+            <div class="event" style="left: 4100px;">
+                <div class="info-box">
+                    <span class="year-badge">Forever</span>
+                    <h3 class="event-title">New Heaven & Earth</h3>
+                    <p class="description">God creates new heavens and new earth. Death, pain, evil abolished forever. New Jerusalem descends. God dwells with humanity in perfect eternal paradise.</p>
+                    <div class="scripture-box">
+                        <span class="book-icon">📖</span>
+                        <p class="scripture-text">Revelation 21:4 - 'He will wipe away every tear... death shall be no more, neither shall there be mourning'</p>
+                    </div>
+                    <div class="correlation-box">
+                        <p class="correlation-label">BIBLICAL CORRELATION</p>
+                        <p class="correlation-text">The cycle ends; perfect eternal state achieved</p>
+                    </div>
+                </div>
+                <div class="connecting-line"></div>
+                <div class="marker"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Educational visualization of biblical timeline and eschatology</p>
+    </div>
+</body>
+</html>
